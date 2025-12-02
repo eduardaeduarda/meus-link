@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Links da Moranguinho</title>
+  <style>
+    :root {
+      --pink: #ff6fa8;       /* rosa moranguinho */
+      --light-pink: #ffd1e1; /* rosa claro */
+      --red: #e63b5b;        /* vermelho morango */
+      --green: #3dbb6a;      /* verde folhinha */
+      --cream: #fff7f9;      /* fundo cremoso */
+      --text: #5a2840;       /* texto em ameixa */
+      --shadow: 0 10px 20px rgba(230, 59, 91, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 10%, #ffeef5 0%, #fff7f9 40%, #fff 100%),
+        var(--cream);
+      color: var(--text);
+      font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Fundo com padrão de moranguinhos (CSS puro) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image:
+        radial-gradient(8px 10px at 20px 20px, var(--red) 50%, transparent 51%),
+        radial-gradient(8px 10px at 80px 60px, var(--red) 50%, transparent 51%),
+        radial-gradient(8px 10px at 140px 30px, var(--red) 50%, transparent 51%),
+        radial-gradient(8px 10px at 200px 80px, var(--red) 50%, transparent 51%);
+      background-size: 240px 120px;
+      background-repeat: repeat;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0));
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Cabeçalho “com a cara dela” */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--light-pink), #ffe3ee);
+      border: 3px dashed var(--pink);
+      border-radius: 28px;
+      padding: 22px 22px 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffdede, #ffb9cc);
+      border: 3px solid var(--pink);
+      box-shadow: 0 6px 12px rgba(255, 111, 168, .25);
+      flex: 0 0 72px;
+      background-image: url("sua-imagem-moranguinho.png"); /* troque por sua imagem */
+      background-size: cover;
+      background-position: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: var(--red);
+      letter-spacing: .5px;
+    }
+    .hero p {
+      margin: 4px 0 0 0;
+      font-size: .95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: white;
+      color: var(--red);
+      border: 2px solid var(--pink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    /* Grade dos 7 quadrados */
+    .grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+    @media (min-width: 540px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #fff, #fff7fb);
+      border: 3px solid var(--light-pink);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      transition: transform .15s ease, box-shadow .15s ease;
+      text-align: center;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(24px 24px at 20% 10%, rgba(255, 111, 168, .12), transparent 55%),
+        radial-gradient(18px 18px at 80% 85%, rgba(61, 187, 106, .12), transparent 60%);
+      z-index: -1;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(230, 59, 91, 0.18);
+    }
+
+    .card a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(255, 105, 155, .12);
+    }
+
+    .berry {
+      width: 16px; height: 16px;
+      background: var(--red);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,.08);
+    }
+    .berry::before {
+      content: "";
+      position: absolute;
+      top: -6px; left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      width: 14px; height: 10px;
+      background: var(--green);
+      border-radius: 2px 2px 10px 10px;
+    }
+
+    .footer {
+      margin: 18px auto 0;
+      text-align: center;
+      font-size: .9rem;
+      color: #8a4a6a;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <h1>Meus Projetos</h1>
+          <p></p>
+        </div>
+      </div>
+      <div style="margin-top: 12px;">
+        <span class="badge">Tudo que eu fiz no 3 Trimestre</span>
+      </div>
+    </header>
+
+    <main class="grid" aria-label="Grade com sete quadrados de links">
+      <div class="card">
+        <a href="https://eduardaeduarda.github.io/colecao/index.html" target="_blank" rel="noopener">
+          <span class="label"><span class="berry"></span> coleção </span>
+        </a>
+      </div>
+      <div class="card">
+        <a href="https://eduardaeduarda.github.io/pizaria/index.html" target="_blank" rel="noopener">
+          <span class="label"><span class="berry"></span> pizzaria </span>
+        </a>
+      </div>
+      <div class="card">
+        <a href="https://eduardaeduarda.github.io/esporte/index.html" target="_blank" rel="noopener">
+          <span class="label"><span class="berry"></span> esporte</span>
+        </a>
+      </div>
+      <div class="card">
+        <a href="https://eduardaeduarda.github.io/locadoraa/" target="_blank" rel="noopener">
+          <span class="label"><span class="berry"></span> locadora</span>
+        </a>
+      </div>
+      <div class="card">
+        <a href="https://eduardaeduarda.github.io/cafeteriaa/index.html" target="_blank" rel="noopener">
+          <span class="label"><span class="berry"></span> cafeteria</span>
+        </a>
+      </div>
+      <div class="card">
+        <a href="https://eduardaeduarda.github.io/transportadoraa/index.html" target="_blank" rel="noopener">
+          <span class="label"><span class="berry"></span> transportadora</span>
+        </a>
+      </div>
+      <div class="card">
+        <a href="https://eduardaeduarda.github.io/codigo-simples/index.htmlhttps://eduardaeduarda.github.io/codigo-simples/index.htmlhttps://eduardaeduarda.github.io/codigo-simples/index.html" target="_blank" rel="noopener">
+          <span class="label"><span class="berry"></span> codigo-simples</span>
+        </a>
+      </div>
+    </main>
+
+    <p class="footer">Dica: troque os “#” pelos seus links e use sua imagem favorita no topo.</p>
+  </div>
+</body>
+</html>
